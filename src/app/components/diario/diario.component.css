@@ -1,0 +1,233 @@
+/* ==========================================================================
+   1. ESTRUCTURA Y LAYOUT (PAGE WRAPPER)
+   ========================================================================== */
+.page-wrapper {
+  position: relative; 
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center; 
+}
+
+.sidebar-info {
+  position: absolute;
+  left: 50px;       
+  top: 50px;
+  width: 200px;
+  text-align: left;
+}
+
+.content-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 180px; 
+  width: 100%;
+  max-width: 600px; 
+  z-index: 1;
+}
+
+/* Tipografía de la Sidebar */
+.app-name {
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  
+  margin-bottom: 5px;
+}
+
+.fecha-texto {
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+/* ==========================================================================
+   2. EL EDITOR (LA CARD PRINCIPAL)
+   ========================================================================== */
+.card {
+  background: white;
+  width: 100%;
+  max-width: 500px;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+  text-align: center;
+}
+
+textarea {
+  width: 100%;
+  height: 150px;
+  border: 2px solid #F2EDEB;
+  border-radius: 15px;
+  padding: 15px;
+  resize: none;
+  font-size: 1rem;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.3s;
+}
+
+textarea:focus {
+  border-color: #BD93BD;
+}
+
+.contador {
+  display: block;
+  text-align: right;
+  font-size: 0.8rem;
+  color: #925E78;
+  margin-top: 5px;
+}
+
+.contador.error {
+  color: #F05365; 
+  font-weight: bold;
+}
+
+/* Stickers y Botones */
+.stickers-grid {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+
+.sticker-btn {
+  background: #F2EDEB;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s;
+  color: #925E78;
+}
+
+.sticker-btn.activo {
+  background-color: #925E78;
+  color: white;
+  transform: scale(1.1);
+}
+
+.btn-guardar {
+  background-color: #925E78;
+  color: white;
+  border: none;
+  width: 100%;
+  padding: 15px;
+  border-radius: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.btn-guardar:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   3. EL HISTORIAL (NOTITAS GUARDADAS)
+   ========================================================================== */
+.historial-container {
+  width: 100%;
+  max-width: 600px;
+  margin-top: 60px;
+}
+
+.titulo-secundario {
+  margin-bottom: 20px;
+}
+
+.nota-card {
+  background: white;
+  border-left: 5px solid #BD93BD; 
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  position: relative;
+  transition: transform 0.2s;
+}
+
+.nota-card:hover {
+  transform: translateX(5px);
+}
+
+.nota-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  width: 100%;
+}
+
+.nota-fecha {
+  font-size: 0.8rem;
+  color: #BD93BD;
+  text-align: right;
+  margin-left: auto;
+}
+
+/* El Sticker resaltado en el historial */
+.badge-humor {
+  display: inline-block;
+  background-color: #FABC2A; 
+  color: #333;
+  padding: 4px 12px;
+  border-radius: 15px;
+  font-size: 0.7rem;
+  font-weight: bold;
+  box-shadow: 2px 2px 5px rgba(0,0,0,0.05);
+}
+
+.nota-texto {
+  color: #555;
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   4. RESPONSIVE (CELULARES Y TABLETS)
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .page-wrapper {
+    flex-direction: column; 
+    padding: 20px;
+    gap: 20px;
+  }
+
+  .sidebar-info {
+    max-width: 100%;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .content-container {
+    padding-top: 0; 
+    width: 100%;
+  }
+
+  .card {
+    max-width: 100%; 
+    padding: 20px;
+  }
+
+  .fecha-texto {
+    font-size: 1.2rem; 
+  }
+
+  .stickers-grid {
+    gap: 5px; 
+  }
+
+  .sticker-btn {
+    padding: 6px 12px;
+    font-size: 0.9rem;
+  }
+
+  .historial-container {
+    margin-top: 40px;
+  }
+}

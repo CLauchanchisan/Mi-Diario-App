@@ -1,0 +1,47 @@
+<div class="page-wrapper">
+
+    <aside class="sidebar-info">
+        <div class="fecha-destacada">
+            <h1 class="app-name">Mi Diario</h1>
+            <h2 class="fecha-texto">{{ fechaActual | date:'EEEE' | titlecase }},</h2>
+            <h2 class="fecha-texto">{{ fechaActual | date:'dd' }} de {{ fechaActual | date:'MMMM' }} de {{ fechaActual |
+                date:'yyyy' }}</h2>
+        </div>
+    </aside>
+
+    <main class="content-container">
+        <div class="card">
+            <div class="editor-section">
+                <textarea [(ngModel)]="texto" placeholder="¿Qué tienes en mente?" maxlength="210"></textarea>
+                <span class="contador" [class.error]="texto.length > 200">{{ texto.length }} / 200</span>
+            </div>
+
+            <div class="stickers-grid">
+                <button *ngFor="let h of listaHumores" (click)="seleccionarHumor(h)" class="sticker-btn"
+                    [class.activo]="humorSeleccionado === h">
+                    {{ h | titlecase }}
+                </button>
+            </div>
+
+            <button (click)="guardar()" class="btn-guardar" [disabled]="texto.length === 0">Guardar Notita</button>
+        </div>
+
+        <div class="historial-container">
+            <h2 class="titulo-secundario">Otras notitas</h2>
+            <div class="grid-notas">
+                <div *ngFor="let nota of notasHistorial" class="nota-card">
+
+                    <div class="nota-header">
+                        <div class="badge-humor" [attr.data-humor]="nota.humor">
+                            {{ nota.humor | titlecase }}
+                        </div>
+                        <span class="nota-fecha">{{ nota.fecha | date:'shortTime' }}</span>
+                    </div>
+
+                    <p class="nota-texto">{{ nota.texto }}</p>
+
+                </div>
+            </div>
+        </div>
+    </main>
+</div>

@@ -1,0 +1,32 @@
+/* Importar una fuente moderna desde Google Fonts (opcional) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap');
+
+/* Reseteo básico para que todo se vea igual en todos los navegadores */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  /* Aplicamos tu tipografía global */
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  
+  /* Aplicamos tu color de fondo relajante (#F2EDEB) */
+  background-color: #F2EDEB;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* Estilo global para títulos usando tu color de autoridad (#925E78) */
+h1, h2, h3 {
+  color: #925E78;
+  font-weight: 600;
+}
+
+/* Estilos para botones globales (opcional) */
+button {
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
